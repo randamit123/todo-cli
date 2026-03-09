@@ -7,7 +7,7 @@ name = "todo-cli"
 version = "0.1.0"
 description = "A clean CLI task manager with optional Notion sync."
 requires-python = ">=3.10"
-dependencies = ["requests>=2.28.0"]
+dependencies = ["requests>=2.28.0", "python-dotenv>=1.0.0"]
 
 [project.scripts]
 todo = "todo:main"

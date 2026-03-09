@@ -15,9 +15,14 @@ Notion property mapping:
 
 import os
 from datetime import date
+from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 import requests
+from dotenv import load_dotenv
+
+# Load .env from the project directory (same folder as this file)
+load_dotenv(Path(__file__).parent / ".env")
 
 NOTION_API_BASE = "https://api.notion.com/v1"
 NOTION_VERSION = "2022-06-28"

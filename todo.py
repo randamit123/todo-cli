@@ -305,12 +305,17 @@ def cmd_notify(args: argparse.Namespace) -> None:
             lines.append(f"  ...and {len(active) - 8} more")
         message = "\n".join(lines)
 
+    phone = os.environ.get("NOTIFY_PHONE", "")
+    if not phone:
+        print("NOTIFY_PHONE not set in .env — cannot send notification.")
+        return
+
     # AppleScript can't embed newlines in string literals — join with `return` keyword
     as_message = '" & return & "'.join(message.replace('"', "'").split("\n"))
     script = f"""
 tell application "Messages"
     set targetService to 1st service whose service type = iMessage
-    set targetBuddy to buddy "8579989070" of targetService
+    set targetBuddy to buddy "{phone}" of targetService
     send "{as_message}" to targetBuddy
 end tell
 """
